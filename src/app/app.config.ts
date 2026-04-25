@@ -3,12 +3,17 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { tokenInterceptor } from './services/token-interceptor';
+import { provideKeycloakAngular } from './keycloak.config';
+import { includeBearerTokenInterceptor } from 'keycloak-angular';
+
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
+    provideKeycloakAngular(), 
+    provideBrowserGlobalErrorListeners(), 
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([tokenInterceptor]))
+    provideHttpClient(      
+      withInterceptors([includeBearerTokenInterceptor])
+    ),
   ]
 };

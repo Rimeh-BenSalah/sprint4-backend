@@ -1,65 +1,37 @@
-<!--<p>livres works!</p>-->
 <div class="container">
   <div class="card shadow mb-4">
     <div class="card-body">
-      <!--<table>
+      <table class="table table-striped">
         <thead>
           <tr>
             <th>Liste de Livres</th>
           </tr>
         </thead>
-        @for (livre of livres; track livre)
-        {
+
+        <tr>
+          <th>N°</th>
+          <th>Id</th>
+          <th>Nom</th>
+          <th>Auteur</th>
+          <th>Prix</th>
+          <th>Date de publication</th>
+          <th>Thème</th>
+          
+        </tr>
+
+        @for (livre of livres; track livre.idLivre; let index = $index; let nbr = $count; let last = $last) {
         <tbody>
           <tr>
-            <td>{{ livre }}</td>
+            <td>{{ index + 1 }}</td>
+            <td>{{ livre.idLivre }}</td>
+            <td>{{ livre.nomLivre }}</td>
+            <td>{{ livre.auteur }}</td>
+            <td>{{ livre.prixLivre }}</td>
+            <td>{{ livre.datedepublication | date:'dd/MM/yyyy' }}</td>
+            <td>{{ livre.theme.nomThe }}</td>
+            
           </tr>
         </tbody>
-        }
-      </table>-->
-      <table class="table table-striped">
-        @if (livres!.length != 0) {
-          <tr>
-            <th>N°</th>
-            <th>Id</th>
-            <th>Nom</th>
-            <th>auteur</th>
-            <th>Prix</th>
-            <th>Datedepublication</th>
-            <th>Théme</th>
-          </tr>
-        }
-        @for (
-          livre of livres;
-          track livre.idLivre;
-          let index = $index;
-          let nbr = $count;
-          let first = $first;
-          let last = $last
-        ) {
-          <!--@if(index==0) { 
-                <h1>Nombre : {{nbr}}</h1>}-->
-          <tbody>
-            <tr>
-              <td>{{ index + 1 }}</td>
-              <td>{{ livre.idLivre }}</td>
-              <td>{{ livre.nomLivre }}</td>
-              <td>{{ livre.auteur }}</td>
-              <td>{{ livre.prixLivre }}</td>
-              <td>{{ livre.datedepublication | date:'dd/MM/yyyy' }}</td>
-              <td>{{ livre.theme.nomThe }}</td>
-              @if(authService.isAdmin()) {
-              <td><a class="btn btn-danger" (click)="supprimerLivre(livre)">Supprimer</a></td>
-              <td>
-                <a class="btn btn-success" [routerLink]="['/updateLivre', livre.idLivre]"
-                  >Modifier</a
-                >
-              </td>}
-            </tr>
-          </tbody>
-          @if (last) {
-            <h1>Nombre : {{ nbr }}</h1>
-          }
         } @empty {
           <h1>Aucun livre trouvé !</h1>
         }

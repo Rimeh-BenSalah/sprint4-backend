@@ -17,6 +17,7 @@
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" routerLink="/livres">Home</a>
         </li>
+
         <li class="nav-item dropdown">
           <a
             class="nav-link dropdown-toggle"
@@ -29,19 +30,15 @@
             Livres
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            @if (authService.isAdmin()) {
-              <li><a class="dropdown-item" routerLink="/add-livre">Ajouter</a></li>
-            }
-            <li><a class="dropdown-item" routerLink="/livres">Lister</a></li>
-            <li>
-              <a class="dropdown-item" routerLink="/rechercheParTheme">Recherche Par Théme</a>
-            </li>
-            <li><a class="dropdown-item" routerLink="/rechercheParNom">Recherche Par Nom</a></li>
-            <a class="dropdown-item" routerLink="/listeThemes">Gestion des thémes</a>
+            
+            <li><a class="dropdown-item" routerLink="/livres" *kaHasRoles="['ADMIN']" >Lister</a></li>
+            
           </ul>
         </li>
       </ul>
+
       <ul class="navbar-nav ms-auto m-2">
+        <li> <a routerLink="/profile" class="nav-link dropdown-toggle">My Profile</a> </li>
         <li class="nav-item dropdown">
           <a
             class="nav-link dropdown-toggle"
@@ -51,19 +48,20 @@
             data-bs-toggle="dropdown"
             aria-expanded="false"
           >
-            [{{ authService.loggedUser }}]
+            Connexion
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            @if (!authService.isloggedIn || !authService.token) {
-              <li><a class="dropdown-item" routerLink="/login">Login</a></li>
+            @if (!authenticated) {
+              <button class="action-item" (click)="login()">Login</button>
             } @else {
-              <li><a class="dropdown-item" (click)="onLogout()">Logout</a></li>
+              <button class="action-item" (click)="logout()">Logout</button>
             }
-            <li><a class="dropdown-item" href="#">Profile</a></li>
           </ul>
+          
         </li>
       </ul>
     </div>
   </div>
 </nav>
-<router-outlet></router-outlet>
+
+<router-outlet />
